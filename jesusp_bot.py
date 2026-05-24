@@ -1,3 +1,6 @@
+import ssl
+ssl._create_default_https_context = ssl._create_unverified_context
+
 from aiogram import Bot, Dispatcher, types
 from aiogram.filters import Command
 from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
@@ -11,7 +14,6 @@ logging.basicConfig(level=logging.INFO)
 
 TOKEN = "8689625645:AAFlu7yv4wDclP4DPnjvCt3lIqUE8daHMFY"
 
-bot = Bot(token=TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
 dp = Dispatcher()
 
 # ====================== MENÚ PRINCIPAL ======================
@@ -111,6 +113,7 @@ async def callback_menu(callback: types.CallbackQuery):
 
 # ====================== EJECUCIÓN ======================
 async def main():
+    bot = Bot(token=TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     print("🚀 @jesusp_bot iniciado correctamente con el nuevo token...")
     await dp.start_polling(bot)
 
